@@ -8,6 +8,7 @@ public import Mathlib.Data.Nat.Fib.Basic
 public import Mathlib.LinearAlgebra.RootSystem.Base
 
 @[expose] public section
+set_option maxSynthPendingDepth 3
 
 namespace Mathoverflow390465
 open Equiv (Perm ofBijective)
