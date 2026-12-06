@@ -1,0 +1,285 @@
+version: "v0.4"
+
+project:
+  name: mathoverflow-390465
+  description: >-
+    Lean 4 formalization resolving MathOverflow question 390465 (posed by
+    Vladimir Dotsenko) on the Chevalley-Eilenberg cup-product cohomology algebra
+    H^*(n, K) of the maximal nilpotent subalgebra of a finite-dimensional split
+    semisimple Lie algebra: establishes the universal characteristic-zero
+    N-graded K-algebra isomorphism H^*(n, K) ~= I_K(Phi, Delta) with the signed
+    Weyl inversion algebra via an algebraic Kostant Laplacian and additive
+    biconvexity (together with Langlands-dual invariance vs non-isomorphism of
+    n(so_{2n+1}) and n(sp_{2n}) for n >= 3, Poincare duality, exact cup-length
+    equal to rank, minimal generation by additively indecomposable Weyl
+    elements, and Dynkin-independent dimension of <H^1>), extends the type-A
+    isomorphism for n_n(K) in sl_n(K) to all fields with char(K) = 0 or
+    char(K) > floor(n(n^2 - 1)/24) via an integral tournament Laplacian, gives
+    an explicit minimal graded-commutative presentation Lambda_K(G_n) / (R_n)
+    indexed by inflated simple permutations with an equivalent quadratic-cubic
+    presentation of identical cardinality, proves strict generator and
+    non-homogeneous relation minimality, and proves that H^*(n_n(K), K) is
+    minimally quadratic graded-commutative if and only if n <= 3.
+  authors:
+    - Shubham Milind Phal
+    - Gemini (Google DeepMind)
+  license: Apache-2.0
+  responsible_maintainers:
+    - Shubham Milind Phal
+
+classification:
+  arxiv:
+    - math.CO
+    - math.KT
+    - math.RT
+  msc2020:
+    - "05A05"
+    - "17B20"
+    - "17B56"
+    - "18G40"
+    - "20F55"
+
+sources:
+  - type: forum
+    title: "Cohomology algebra of the maximal nilpotent subalgebra of a semisimple Lie algebra"
+    authors:
+      - Vladimir Dotsenko
+    location: "https://mathoverflow.net/questions/390465"
+    relationship: background
+    note: >-
+      MathOverflow question 390465 (asked April 18, 2021; edited April 21,
+      2021) asking for the multiplicative cup-product algebra structure of
+      H^*(n, K) for a finite-dimensional split semisimple Lie algebra and an
+      explicit generators-and-relations presentation for g = sl_n(K).
+    license: CC-BY-SA-4.0
+    author_endorsement: not-contacted
+  - type: original-proof
+    title: "Minimal graded presentations and quadraticity dichotomy for the cohomology algebra of the maximal nilpotent subalgebra of a semisimple Lie algebra"
+    authors:
+      - Shubham Milind Phal
+      - Gemini (Google DeepMind)
+    location: "paper/mathoverflow_390465.pdf"
+    relationship: other
+    note: >-
+      Companion exposition bundled at paper/mathoverflow_390465.tex and
+      paper/mathoverflow_390465.pdf with line-anchored correspondence to
+      Mathoverflow390465.lean.
+    license: Apache-2.0
+    author_endorsement: participated
+
+status:
+  scope: complete
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - Gemini
+      framework: Google DeepMind multi-agent proving harness
+      tool_setup: >-
+        Gemini multi-agent system performing proof construction, Lean 4
+        formalization against Mathlib, kernel and axiom verification,
+        comparator checking, and AMS paper preparation.
+
+fidelity:
+  divergences: ""
+
+review:
+  status: self-assessed
+  reviewers:
+    - Shubham Milind Phal
+  notes: >-
+    Verified with zero sorry declarations, strict Mathlib standard linter
+    cleanliness, standard Lean axioms only (propext, Classical.choice,
+    Quot.sound), and independent comparator verification of all 38 exported
+    theorems (and all 77 proof obligations in comparator.json) against
+    Challenge.lean.
+
+alignment:
+  namespace: Mathoverflow390465
+  entrypoints:
+    - Mathoverflow390465.lean
+    - Challenge.lean
+    - Solution.lean
+  definitions:
+    - lean: Mathoverflow390465.differential
+      source: "paper/mathoverflow_390465.pdf (Section 2.1, eq. (22))"
+      note: "Mathoverflow390465.lean:L297. Chevalley-Eilenberg cochain differential d^p : C^p(L, K) -> C^{p+1}(L, K) with trivial coefficients."
+    - lean: Mathoverflow390465.cochainWedge
+      source: "paper/mathoverflow_390465.pdf (Section 2.1, eq. (23))"
+      note: "Mathoverflow390465.lean:L379. Shuffle wedge product on alternating Chevalley-Eilenberg cochains."
+    - lean: Mathoverflow390465.CohomologyAlgebra
+      source: "paper/mathoverflow_390465.pdf (Section 2.1, Proposition 2.1)"
+      note: "Mathoverflow390465.lean:L1089. Direct-sum Chevalley-Eilenberg cohomology algebra H^*(L, K) over a field K."
+    - lean: Mathoverflow390465.GradedAlgEquiv
+      source: "paper/mathoverflow_390465.pdf (Section 2.1)"
+      note: "Mathoverflow390465.lean:L1180. Degree-preserving K-algebra isomorphism between N-graded K-algebras."
+    - lean: Mathoverflow390465.IsAddBiconvex
+      source: "paper/mathoverflow_390465.pdf (Section 3.1)"
+      note: "Mathoverflow390465.lean:L1363. Additive closure and co-closure predicate on subsets of positive roots Phi^+."
+    - lean: Mathoverflow390465.weylInvSet
+      source: "paper/mathoverflow_390465.pdf (Section 1.1, eq. (3); Section 3.1)"
+      note: "Mathoverflow390465.lean:L1457. Inversion set Phi(w) of positive roots sent to negative roots by w^{-1}."
+    - lean: Mathoverflow390465.InversionAlgebra
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, eqs. (4)-(5))"
+      note: "Mathoverflow390465.lean:L1675. Signed Weyl inversion graded-commutative K-algebra I_K(Phi, Delta)."
+    - lean: Mathoverflow390465.maxNilpotent
+      source: "paper/mathoverflow_390465.pdf (Section 1.1, eq. (1); Section 3.2)"
+      note: "Mathoverflow390465.lean:L1776. Maximal nilpotent subalgebra n = direct sum of positive root spaces g_alpha."
+    - lean: Mathoverflow390465.strictUpperTriangular
+      source: "paper/mathoverflow_390465.pdf (Section 1.3; Section 5)"
+      note: "Mathoverflow390465.lean:L3265. Maximal nilpotent subalgebra n_n(K) of strictly upper-triangular n x n matrices over K."
+    - lean: Mathoverflow390465.permInvSet
+      source: "paper/mathoverflow_390465.pdf (Section 1.3; Section 5)"
+      note: "Mathoverflow390465.lean:L3282. Inversion set Inv(pi) of ordered pairs i < j with pi(j) < pi(i) for pi in S_n."
+    - lean: Mathoverflow390465.tripleDefect
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, eq. (8); Section 5)"
+      note: "Mathoverflow390465.lean:L3292. Non-biconvex triple defect delta(S) counting cyclic triples in the tournament of S."
+    - lean: Mathoverflow390465.PermInversionAlgebra
+      source: "paper/mathoverflow_390465.pdf (Section 1.3; Section 5)"
+      note: "Mathoverflow390465.lean:L3419. Signed permutation inversion graded-commutative K-algebra P_K(n) on S_n."
+    - lean: Mathoverflow390465.IsSimplePerm
+      source: "paper/mathoverflow_390465.pdf (Section 1.3; Section 6.1)"
+      note: "Mathoverflow390465.lean:L3676. Simplicity predicate for permutations sigma in S_r admitting no proper non-singleton interval module."
+    - lean: Mathoverflow390465.GenIndex
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, eq. (10); Section 6.1)"
+      note: "Mathoverflow390465.lean:L3832. Canonical minimal generator index set G_n of inflated non-identity simple permutations (r, c, sigma)."
+    - lean: Mathoverflow390465.genInvSet
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, eq. (10); Section 6.1)"
+      note: "Mathoverflow390465.lean:L3867. Inflated block inversion set Inv(g) in P_n associated with a generator g in G_n."
+    - lean: Mathoverflow390465.FreeGradedCommAlgebra
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, eq. (12))"
+      note: "Mathoverflow390465.lean:L5125. Free associative N-graded strictly graded-commutative K-algebra Lambda_K(I) on degree-weighted generators."
+    - lean: Mathoverflow390465.DefiningRel
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, eqs. (13)-(15))"
+      note: "Mathoverflow390465.lean:L5239. Minimal homogeneous defining relation set R_n = R_1 union R_2 union R_3 in Lambda_K(G_n)."
+    - lean: Mathoverflow390465.PresentedAlgebra
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, eq. (16))"
+      note: "Mathoverflow390465.lean:L5337. Quotient N-graded K-algebra Lambda_K(G_n) / (R_n) presenting H^*(n_n(K), K)."
+    - lean: Mathoverflow390465.oscSimple
+      source: "paper/mathoverflow_390465.pdf (Section 7.1, eq. (47))"
+      note: "Mathoverflow390465.lean:L5866. Canonical oscillating simple permutation omega_r in S_r of inversion length r - 1 for r >= 4."
+    - lean: Mathoverflow390465.CubicDefiningRel
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, eqs. (17)-(18); Section 7.1)"
+      note: "Mathoverflow390465.lean:L5935. Universal quadratic-cubic minimal defining relation set R_n^{cub} = R_1 union R_2 union R_{3a} union R_{3b}."
+    - lean: Mathoverflow390465.IsMinQuadraticGradedComm
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, Theorem 1.6(d); Section 7.3)"
+      note: "Mathoverflow390465.lean:L6689. Intrinsic minimal quadratic graded-commutative presentation predicate on an N-graded K-algebra."
+  statements:
+    - lean: Mathoverflow390465.differential_comp_differential
+      source: "paper/mathoverflow_390465.pdf (Section 2.1, Proposition 2.1(a))"
+      note: "Mathoverflow390465.lean:L955. Square-zero identity d^{p+1} o d^p = 0 for the Chevalley-Eilenberg differential."
+    - lean: Mathoverflow390465.differential_cochainWedge
+      source: "paper/mathoverflow_390465.pdf (Section 2.1, Proposition 2.1(b))"
+      note: "Mathoverflow390465.lean:L965. Graded Leibniz rule d(f wedge g) = df wedge g + (-1)^p f wedge dg for the shuffle wedge product."
+    - lean: Mathoverflow390465.cochainWedge_assoc
+      source: "paper/mathoverflow_390465.pdf (Section 2.1, Proposition 2.1(c))"
+      note: "Mathoverflow390465.lean:L975. Associativity of the shuffle wedge product on alternating cochains."
+    - lean: Mathoverflow390465.cochainWedge_comm
+      source: "paper/mathoverflow_390465.pdf (Section 2.1, Proposition 2.1(c))"
+      note: "Mathoverflow390465.lean:L982. Graded-commutativity f wedge g = (-1)^{pq} g wedge f on alternating cochains."
+    - lean: Mathoverflow390465.cohomologyAlgebra_gradedComm
+      source: "paper/mathoverflow_390465.pdf (Section 2.1, Proposition 2.1)"
+      note: "Mathoverflow390465.lean:L1137. Graded-commutativity and odd-degree square vanishing of the cup product on H^*(L, K) in all characteristics."
+    - lean: Mathoverflow390465.isAddBiconvex_iff_existsUnique_weylInvSet
+      source: "paper/mathoverflow_390465.pdf (Section 3.1, Proposition 3.1)"
+      note: "Mathoverflow390465.lean:L1575. Additive biconvexity characterization: S in Phi^+ is additively biconvex iff S = Phi(w) for a unique w in W."
+    - lean: Mathoverflow390465.invBasis_mul_eq
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, eq. (5); Section 3.1)"
+      note: "Mathoverflow390465.lean:L1722. Signed disjoint-union product formula c_u * c_v = eps(Phi(u), Phi(v)) c_w when Phi(u) sqcup Phi(v) = Phi(w)."
+    - lean: Mathoverflow390465.invBasis_mul_eq_zero
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, eq. (5); Section 3.1)"
+      note: "Mathoverflow390465.lean:L1729. Vanishing c_u * c_v = 0 when Phi(u) and Phi(v) overlap or their union is not a Weyl inversion set."
+    - lean: Mathoverflow390465.maxNilpotent_isNilpotent
+      source: "paper/mathoverflow_390465.pdf (Section 3.2)"
+      note: "Mathoverflow390465.lean:L1778. Nilpotency of the positive-root subalgebra n of a finite-dimensional split Killing Lie algebra."
+    - lean: Mathoverflow390465.semisimple_cohomology_iso_inversionAlgebra
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, Theorem 1.2; Section 3.2)"
+      note: "Mathoverflow390465.lean:L2518. N-graded K-algebra isomorphism H^*(n, K) ~= I_K(Phi, Delta) for finite-dimensional split Killing Lie algebras in characteristic 0."
+    - lean: Mathoverflow390465.splitSemisimple_cohomology_structure
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, Theorem 1.2, eqs. (2), (6); Section 3.2)"
+      note: "Mathoverflow390465.lean:L2547. Universal split-semisimple cup-product isomorphism, total dimension |W|, and graded Betti numbers in characteristic 0."
+    - lean: Mathoverflow390465.inversionAlgebra_flip_iso
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, Theorem 1.3(a); Section 4)"
+      note: "Mathoverflow390465.lean:L2630. Langlands-dual N-graded K-algebra isomorphism I_K(Phi, Delta) ~= I_K(Phi^vee, Delta^vee) induced by root-coroot duality."
+    - lean: Mathoverflow390465.weylInvSet_longestWeyl
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, Theorem 1.3(b); Section 4)"
+      note: "Mathoverflow390465.lean:L2661. Identity Phi(w_0) = Phi^+ for the unique longest Weyl group element w_0."
+    - lean: Mathoverflow390465.weylInvSet_mul_longestWeyl
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, Theorem 1.3(b); Section 4)"
+      note: "Mathoverflow390465.lean:L2664. Complementarity identity Phi(w * w_0) = Phi^+ \ Phi(w) for right-multiplication by w_0."
+    - lean: Mathoverflow390465.inversionAlgebra_poincareDuality
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, Theorem 1.3(b); Section 4)"
+      note: "Mathoverflow390465.lean:L2690. Poincare duality pairing on I_K(Phi, Delta) pairing each c_w uniquely with c_{w * w_0} into K c_{w_0}."
+    - lean: Mathoverflow390465.inversionAlgebra_flag_vanishing
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, Theorem 1.3(c); Section 4)"
+      note: "Mathoverflow390465.lean:L2725. Exact non-vanishing and vanishing criterion for ordered multi-products of Weyl inversion basis classes."
+    - lean: Mathoverflow390465.inversionAlgebra_cupLength_eq_rank
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, Theorem 1.3(c); Section 4)"
+      note: "Mathoverflow390465.lean:L2772. Exact cup-length theorem: all (r + 1)-fold positive products vanish while an r-fold product equals +-c_{w_0}."
+    - lean: Mathoverflow390465.inversionAlgebra_minimalGenerators
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, Theorem 1.3(d); Section 4)"
+      note: "Mathoverflow390465.lean:L2857. Canonical minimal homogeneous algebra generation of I_K(Phi, Delta) by additively indecomposable Weyl elements."
+    - lean: Mathoverflow390465.inversionAlgebra_degOne_subalgebra_finrank
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, Theorem 1.3(e); Section 4)"
+      note: "Mathoverflow390465.lean:L2897. Dimension of the subalgebra generated by degree 1 equals the count of Dynkin-independent subsets of Delta."
+    - lean: Mathoverflow390465.soOdd_spEven_nilradical_noniso
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, Theorem 1.3(a), eq. (7); Section 4)"
+      note: "Mathoverflow390465.lean:L3227. Second-derived-subalgebra dimensions n^2 - 3n + 1 vs (n - 1)(n - 2) and non-isomorphism of n(so_{2n+1}) and n(sp_{2n}) for n >= 3, char(K) != 2."
+    - lean: Mathoverflow390465.tripleDefect_le
+      source: "paper/mathoverflow_390465.pdf (Section 5, Lemma 5.1(a), eq. (40))"
+      note: "Mathoverflow390465.lean:L3311. Sharp tournament upper bound 24 * delta(S) <= n(n^2 - 1) and delta(S) <= floor(n(n^2 - 1)/24)."
+    - lean: Mathoverflow390465.isPairBiconvex_iff_existsUnique_permInvSet
+      source: "paper/mathoverflow_390465.pdf (Section 5, Lemma 5.1(b))"
+      note: "Mathoverflow390465.lean:L3382. Pair-biconvexity characterization: delta(S) = 0 iff S = Inv(pi) for a unique permutation pi in S_n."
+    - lean: Mathoverflow390465.permBasis_mul_eq
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, eq. (5); Section 5)"
+      note: "Mathoverflow390465.lean:L3476. Signed disjoint-union product rule on P_K(n) when Inv(sigma) sqcup Inv(tau) = Inv(pi)."
+    - lean: Mathoverflow390465.permBasis_mul_eq_zero
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, eq. (5); Section 5)"
+      note: "Mathoverflow390465.lean:L3480. Product vanishing on P_K(n) when Inv(sigma) and Inv(tau) overlap or their union fails pair-biconvexity."
+    - lean: Mathoverflow390465.sln_cohomology_iso_permInversionAlgebra
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, Theorem 1.4, eq. (9); Section 5)"
+      note: "Mathoverflow390465.lean:L3483. Good-characteristic tournament Laplacian isomorphism H^*(n_n(K), K) ~= P_K(n) for char(K) = 0 or char(K) > floor(n(n^2 - 1)/24)."
+    - lean: Mathoverflow390465.simplePermCount_three
+      source: "paper/mathoverflow_390465.pdf (Section 1.3; Section 6.1)"
+      note: "Mathoverflow390465.lean:L3709. Vanishing s_3 = 0 of non-identity simple permutations in S_3."
+    - lean: Mathoverflow390465.card_genIndex
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, eq. (19); Section 6.1, Proposition 6.2(a))"
+      note: "Mathoverflow390465.lean:L3889. Exact generator count |G_n| = sum_{r=2}^n C(n + 1, r + 1) s_r."
+    - lean: Mathoverflow390465.isIndecompPerm_iff_existsUnique_genIndex
+      source: "paper/mathoverflow_390465.pdf (Section 6.1, Proposition 6.2(b))"
+      note: "Mathoverflow390465.lean:L5103. Bijective parameterization of indecomposable permutations in S_n by inflated simple generators G_n."
+    - lean: Mathoverflow390465.presentedAlgebra_iso_permInversionAlgebra
+      source: "paper/mathoverflow_390465.pdf (Section 6.2, Theorem 1.5)"
+      note: "Mathoverflow390465.lean:L5826. N-graded K-algebra isomorphism Lambda_K(G_n) / (R_n) ~= P_K(n) over every field K and every n >= 0."
+    - lean: Mathoverflow390465.mathoverflow_390465
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, Theorem 1.5, eq. (16); Section 6.2)"
+      note: "Mathoverflow390465.lean:L5830. Explicit minimal graded-commutative presentation H^*(n_n(K), K) ~= Lambda_K(G_n) / (R_n) in all good characteristics."
+    - lean: Mathoverflow390465.mathoverflow_390465_charZero
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, Theorem 1.5, eq. (16); Section 6.2)"
+      note: "Mathoverflow390465.lean:L5838. Explicit minimal graded-commutative presentation H^*(n_n(K), K) ~= Lambda_K(G_n) / (R_n) for all n >= 2 in characteristic 0."
+    - lean: Mathoverflow390465.cubicRelIdeal_eq_relIdeal
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, Theorem 1.6(a); Section 7.1)"
+      note: "Mathoverflow390465.lean:L5941. Equality of two-sided relation ideals (R_n^{cub}) = (R_n) in Lambda_K(G_n) over every field K."
+    - lean: Mathoverflow390465.sln_cubic_minimal_presentation
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, Theorem 1.6(a), eqs. (17)-(18); Section 7.1)"
+      note: "Mathoverflow390465.lean:L6021. Universal quadratic-cubic minimal presentation H^*(n_n(K), K) ~= Lambda_K(G_n) / (R_n^{cub}) of word length at most 3."
+    - lean: Mathoverflow390465.sln_minHomogGenCard
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, Theorem 1.6(b), eq. (19); Section 7.1)"
+      note: "Mathoverflow390465.lean:L6278. Exact minimal homogeneous generator count and maximum generator degree (1, 2, 4, and C(n - 1, 2) for n >= 5)."
+    - lean: Mathoverflow390465.sln_definingRel_minimal
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, Theorem 1.6(c), eq. (20); Section 7.2)"
+      note: "Mathoverflow390465.lean:L6453. Exact decomposition of |R_n| = |R_n^{cub}| and strict minimality |R| >= |R_n| across all finite non-homogeneous generating sets R of I_n."
+    - lean: Mathoverflow390465.sln_isQuadratic_iff
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, Theorem 1.6(d), eq. (21); Section 7.3)"
+      note: "Mathoverflow390465.lean:L6966. Intrinsic minimal-quadratic dichotomy: H^*(n_n(K), K) is minimally quadratic graded-commutative iff n <= 3."
+    - lean: Mathoverflow390465.sln_degOne_subalgebra_finrank_fib
+      source: "paper/mathoverflow_390465.pdf (Section 1.3, Theorem 1.3(e); Section 7.4)"
+      note: "Mathoverflow390465.lean:L7015. Fibonacci dimension dim_K <H^1(n_n(K), K)> = F_{n+1} for all n >= 2 in good characteristic."
+    - lean: Mathoverflow390465.sln_lowRank_presentations
+      source: "paper/mathoverflow_390465.pdf (Section 7.4, eqs. (58)-(59), Table 1)"
+      note: "Mathoverflow390465.lean:L7141. Explicit minimal generator and relation counts (1, 0), (4, 7), and (12, 61) for sl_2, sl_3, and sl_4."
